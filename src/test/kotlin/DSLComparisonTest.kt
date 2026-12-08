@@ -102,7 +102,7 @@ class DSLComparisonTests {
             vanillaTimes.add(vanillaTime)
             println("⏱️  Vanilla took: ${vanillaTime}ms")
 
-            Thread.sleep(100) // Small delay between runs
+            // no spacing pause: each blockingGet already awaited its own stream's terminal event
 
             // DSL timing
             val dslTime = measureTimeMillis {
@@ -219,7 +219,7 @@ class DSLComparisonTests {
             vanillaTimes.add(vanillaTime)
             println("⏱️  Vanilla took: ${vanillaTime}ms")
 
-            Thread.sleep(100) // Small delay between runs
+            // no spacing pause: each blockingGet already awaited its own stream's terminal event
 
             // DSL timing
             val dslTime = measureTimeMillis {
@@ -379,7 +379,7 @@ class DSLComparisonTests {
             vanillaTimes.add(vanillaTime)
             println("⏱️  Vanilla took: ${vanillaTime}ms")
 
-            Thread.sleep(100) // Small delay between runs
+            // no spacing pause: each blockingGet already awaited its own stream's terminal event
 
             // DSL timing
             val dslTime = measureTimeMillis {
@@ -586,7 +586,7 @@ class DSLComparisonTests {
             vanillaTimes.add(vanillaTime)
             println("Vanilla took: ${vanillaTime}ms")
 
-            Thread.sleep(200) // Longer delay between complex runs
+            // no spacing pause: each blockingGet already awaited its own stream's terminal event
 
             // DSL timing
             val dslTime = measureTimeMillis {

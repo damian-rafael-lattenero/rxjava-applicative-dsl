@@ -178,13 +178,16 @@ class ImprovedDSLComparisonTest {
             val executionOrder = Collections.synchronizedList(mutableListOf<String>())
             val startLatch = CountDownLatch(3)  // Wait for all three to start
 
-            fun trackableSingle(name: String, delayMs: Long) =
-                Single.fromCallable {
+            // The latency is the STREAM's own timer (a scheduled event), never a
+            // parked thread: what the test measures is latency, not a sleep.
+            fun trackableSingle(name: String, delayMs: Long): Single<String> =
+                Single.defer {
                     executionOrder.add("$name-start")
                     startLatch.countDown()  // Signal that this one started
-                    Thread.sleep(delayMs)
-                    executionOrder.add("$name-end")
-                    name
+                    Single.timer(delayMs, TimeUnit.MILLISECONDS).map {
+                        executionOrder.add("$name-end")
+                        name
+                    }
                 }.subscribeOn(Schedulers.io())
 
             // All three should start before any completes (parallel)
