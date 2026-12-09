@@ -1,7 +1,7 @@
 name: CI
 
 # The library builds and its tests pass on both active branches
-# (jvmToolchain(21) — Corretto 21).
+# (jvmToolchain(25) — Corretto 25).
 
 on:
   push:
@@ -16,6 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: corretto, java-version: "21" }
+        with: { distribution: corretto, java-version: "25" }
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build --console=plain
